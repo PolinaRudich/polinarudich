@@ -1,0 +1,141 @@
+@use './variables';
+@use './theme';
+@use './typography'; // <-- вся типографика подключена здесь
+
+@font-face {
+  font-family: "Ubuntu Condensed";
+  src: url('../assets/font/UbuntuCondensed-Regular.ttf') format('truetype');
+}
+
+/* Basic styles for the widget */
+.weather-widget {
+  font-size: 14px;
+  /* smooth background / text / border changes when theme toggles */
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+/* make inner elements also react smoothly to updated CSS variables */
+.weather-widget * {
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+/* ensure widget does not inherit large global fonts */
+.root { box-sizing: border-box;  font-family: "Ubuntu Condensed", sans-serif; }
+
+h2, p {
+  margin: 0;
+}
+
+input {
+  outline: none;
+  border-radius: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  box-shadow: none;
+}
+
+._flex-container {
+  display: flex;
+}
+
+._space-between {
+  justify-content: space-between;
+}
+
+/* === Box sizing === */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* === Remove default margins === */
+body,
+h1, h2, h3, h4, h5, h6,
+p,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+
+/* === Remove default padding === */
+ul[class],
+ol[class] {
+  padding: 0;
+}
+
+/* === Remove list styles on ul/ol with class === */
+ul,
+ol {
+  list-style: none;
+}
+
+/* === Core body defaults === */
+body {
+  min-height: 100vh;
+  line-height: 1.5;
+  text-rendering: optimizeLegibility;
+}
+
+/* === Anchor reset === */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* === Images === */
+img,
+picture {
+  max-width: 100%;
+  display: block;
+}
+
+/* === Inputs & buttons === */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  user-select: none;
+}
+
+.city-fade-enter-active,
+.city-fade-leave-active {
+  transition:
+          opacity var(--default-transition),
+          transform var(--default-transition);
+}
+
+.city-fade-enter-from,
+.city-fade-leave-to {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+/* === Remove animations for people who prefer reduced motion === */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

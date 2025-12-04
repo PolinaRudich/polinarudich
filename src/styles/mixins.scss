@@ -1,0 +1,94 @@
+@mixin generate-spacing-vars($map) {
+  :root {
+    @each $group, $tokens in $map {
+      @each $name, $value in $tokens {
+        --spacing-#{$group}-#{$name}: #{$value}rem;
+      }
+    }
+  }
+}
+
+@mixin text($name) {
+  // Headings
+  @if $name == h1 {
+    font-size: 1.6rem;
+    font-weight: 400;
+    line-height: 102%;
+    letter-spacing: -.1rem;
+  } @else if $name == h2 {
+    font-size: 1.4rem;
+    font-weight: 400;
+    line-height: 108%;
+    letter-spacing: -.1rem;
+  }
+  @else if $name == h3 {
+    font-size: 1.2rem;
+    font-weight: 400;
+    line-height: 108%;
+    letter-spacing: -.1rem;
+  }
+
+  // Paragraphs
+  @else if $name == p3 {
+    font-size: 1.6rem;
+    font-weight: 400;
+    line-height: 1.856rem;
+    letter-spacing: -.1rem;
+  } @else if $name == p4 {
+    font-size: 1.4rem;
+    font-weight: 400;
+    line-height: 1.624rem;
+    letter-spacing: -.1rem;
+  } @else if $name == p5 {
+    font-size: 1.2rem;
+    font-weight: 400;
+    line-height: 1.392rem;
+    letter-spacing: -.1rem;
+  }
+
+  // Labels
+  @else if $name == l1 {
+    font-size: 2rem;
+    font-weight: 500;
+    line-height: 2.48rem;
+    letter-spacing: -.1rem;
+  } @else if $name == l2 {
+    font-size: 1.6rem;
+    font-weight: 500;
+    line-height: 1.984rem;
+    letter-spacing: -.1rem;
+  } @else if $name == l3 {
+    font-size: 1.4rem;
+    font-weight: 500;
+    line-height: 1.736rem;
+    letter-spacing: -.05rem;
+  } @else if $name == l4 {
+    font-size: 1.2rem;
+    font-weight: 400;
+    line-height: 1.44rem;
+    letter-spacing: -.05rem;
+  }
+
+  // Captions
+  @else if $name == c1 {
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.283rem;
+    letter-spacing: .1rem;
+  } @else if $name == c2 {
+    font-size: .8rem;
+    font-weight: 400;
+    line-height: 1rem;
+    letter-spacing: .1rem;
+  } @else if $name == c3 {
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.2rem;
+    letter-spacing: .1rem;
+  } @else if $name == c4 {
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.2rem;
+    letter-spacing: -.05rem;
+  }
+}

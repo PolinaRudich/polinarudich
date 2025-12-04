@@ -1,0 +1,25 @@
+.weather-widget {
+  /* light theme (default) */
+  --ww-bg: #ffffff;
+  --ww-surface: #ffffff;
+  --ww-border: #eeeeee;
+  --ww-border-strong: #ff5a5a;
+  --ww-ghost-bg: #f0f0f0;
+
+  --ww-text: #222222;
+  --ww-text-muted: #777777;
+  --ww-accent: #f05454;
+}
+
+/* dark theme */
+.weather-widget[data-theme='dark'] {
+  --ww-bg: #121212;
+  --ww-surface: #1f1f1f;
+  --ww-border: #333333;
+  --ww-border-strong: #ff7b7b;
+  --ww-ghost-bg: #2a2a2a;
+
+  --ww-text: #f5f5f5;
+  --ww-text-muted: #aaaaaa;
+  --ww-accent: #ff7676;
+}

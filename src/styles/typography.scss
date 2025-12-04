@@ -1,0 +1,27 @@
+@use './mixins' as *;
+
+/* Элементная типографика */
+h1 { @include text(h1); }
+h2 { @include text(h2); }
+h3 { @include text(h3); }
+h4 { @include text(h4); }
+h5 { @include text(h5); }
+h6 { @include text(h6); }
+
+p  { @include text(p4); }
+
+small,
+.caption {
+  @include text(c2);
+}
+
+/* Утилитарные классы, если нужно применять типографику к любому тегу */
+.text-h1 { @include text(h1); }
+.text-h2 { @include text(h2); }
+.text-h3 { @include text(h3); }
+.text-p3 { @include text(p3); }
+.text-p4 { @include text(p4); }
+.text-p5 { @include text(p5); }
+.text-l1 { @include text(l1); }
+.text-label { @include text(l3); }
+.text-caption { @include text(c2); }
